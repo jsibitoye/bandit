@@ -1,0 +1,7 @@
+{
+  "pullRequest": "https://github.com/PyCQA/bandit/pull/1451",
+  "base": "3b5e651fd657a0251d44c9ea86f18c429246cf2c",
+  "head": "c2756bd218f15c5dd6a9ab231fa80dada8035f56",
+  "pythonDocumentation": "https://docs.python.org/3/library/tarfile.html#tarfile.fully_trusted_filter",
+  "probeSha256": "5c8a8e21e44d55e2005234022a93c38a4ddbe767930a747e279350bdc8318ba4"
+}

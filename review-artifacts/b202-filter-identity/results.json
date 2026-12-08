@@ -1,0 +1,292 @@
+{
+  "base": "3b5e651fd657a0251d44c9ea86f18c429246cf2c",
+  "head": "c2756bd218f15c5dd6a9ab231fa80dada8035f56",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "cases": [
+    {
+      "case": "literal_data",
+      "source": "import tarfile\ntar.extractall(filter=\"data\")\n",
+      "baseExit": 0,
+      "headExit": 0,
+      "baseFindings": [],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "canonical_data_filter",
+      "source": "import tarfile\ntar.extractall(filter=tarfile.data_filter)\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "module_alias_data_filter",
+      "source": "import tarfile as tf\ntar.extractall(filter=tf.data_filter)\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "direct_import_data_filter",
+      "source": "import tarfile\nfrom tarfile import data_filter\ntar.extractall(filter=data_filter)\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 3,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "renamed_safe_import",
+      "source": "import tarfile\nfrom tarfile import data_filter as safe_filter\ntar.extractall(filter=safe_filter)\n",
+      "baseExit": 1,
+      "headExit": 1,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 3,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "LOW",
+          "issue_confidence": "LOW",
+          "line_number": 3,
+          "issue_text": "Usage of tarfile.extractall with member validation. Make sure your function properly discards dangerous members ({'Filter': 'custom'})."
+        }
+      ],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "local_function_same_name",
+      "source": "import tarfile\ndef data_filter(member, path):\n    return member\ntar.extractall(filter=data_filter)\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 4,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "other_namespace_same_attribute",
+      "source": "import tarfile\ntar.extractall(filter=custom.data_filter)\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "fully_trusted_renamed",
+      "source": "import tarfile\nfrom tarfile import fully_trusted_filter as data_filter\ntar.extractall(filter=data_filter)\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 3,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "ordinary_custom_filter",
+      "source": "import tarfile\ntar.extractall(filter=custom_filter)\n",
+      "baseExit": 1,
+      "headExit": 1,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "LOW",
+          "issue_confidence": "LOW",
+          "line_number": 2,
+          "issue_text": "Usage of tarfile.extractall with member validation. Make sure your function properly discards dangerous members ({'Filter': 'custom'})."
+        }
+      ],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "fully_trusted_canonical",
+      "source": "import tarfile\ntar.extractall(filter=tarfile.fully_trusted_filter)\n",
+      "baseExit": 1,
+      "headExit": 1,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "LOW",
+          "issue_confidence": "LOW",
+          "line_number": 2,
+          "issue_text": "Usage of tarfile.extractall with member validation. Make sure your function properly discards dangerous members ({'Filter': 'custom'})."
+        }
+      ],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "explicit_none",
+      "source": "import tarfile\ntar.extractall(filter=None)\n",
+      "baseExit": 1,
+      "headExit": 1,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "no_filter",
+      "source": "import tarfile\ntar.extractall()\n",
+      "baseExit": 1,
+      "headExit": 1,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "baseInternalError": false,
+      "headInternalError": false
+    },
+    {
+      "case": "method_members",
+      "source": "import tarfile\ntar.extractall(members=validator.filter_members(tar))\n",
+      "baseExit": 0,
+      "headExit": 1,
+      "baseFindings": [],
+      "headFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "LOW",
+          "issue_confidence": "LOW",
+          "line_number": 2,
+          "issue_text": "Usage of tarfile.extractall with member validation. Make sure your function properly discards dangerous members ({'Function': 'filter_members'})."
+        }
+      ],
+      "baseInternalError": true,
+      "headInternalError": false
+    },
+    {
+      "case": "unrelated_helper",
+      "source": "import tarfile\nmy_extractall()\n",
+      "baseExit": 1,
+      "headExit": 0,
+      "baseFindings": [
+        {
+          "test_id": "B202",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members."
+        }
+      ],
+      "headFindings": [],
+      "baseInternalError": false,
+      "headInternalError": false
+    }
+  ]
+}
