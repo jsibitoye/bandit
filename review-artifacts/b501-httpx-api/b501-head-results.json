@@ -1,0 +1,121 @@
+{
+  "head": "548e0222368da5196b58fb92205b29815a1e9b15",
+  "cases": [
+    {
+      "case": "requests_get_false",
+      "source": "import requests\nsession = requests.Session()\nsession.get('https://example.invalid/', verify=False)\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "MEDIUM",
+          "line_number": 3,
+          "issue_text": "Call to session.get with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "requests_post_false",
+      "source": "import requests\nsession = requests.Session()\nsession.post('https://example.invalid/', verify=False)\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "MEDIUM",
+          "line_number": 3,
+          "issue_text": "Call to session.post with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "requests_get_true",
+      "source": "import requests\nsession = requests.Session()\nsession.get('https://example.invalid/', verify=True)\n",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "case": "httpx_get_false",
+      "source": "import httpx\nclient = httpx.Client(timeout=30)\nclient.get('https://example.invalid/', verify=False)\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "MEDIUM",
+          "line_number": 3,
+          "issue_text": "Call to client.get with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "httpx_post_false",
+      "source": "import httpx\nclient = httpx.Client(timeout=30)\nclient.post('https://example.invalid/', verify=False)\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "MEDIUM",
+          "line_number": 3,
+          "issue_text": "Call to client.post with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "httpx_get_true",
+      "source": "import httpx\nclient = httpx.Client(timeout=30)\nclient.get('https://example.invalid/', verify=True)\n",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "case": "httpx_async_get_false",
+      "source": "import httpx\nclient = httpx.AsyncClient()\nasync def run():\n    await client.get('https://example.invalid/', verify=False)\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "MEDIUM",
+          "line_number": 4,
+          "issue_text": "Call to client.get with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "httpx_constructor_false",
+      "source": "import httpx\nclient = httpx.Client(verify=False)\nclient.get('https://example.invalid/')\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "Call to httpx with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "httpx_async_constructor_false",
+      "source": "import httpx\nclient = httpx.AsyncClient(verify=False)\nasync def run():\n    await client.get('https://example.invalid/')\n",
+      "exit_code": 1,
+      "findings": [
+        {
+          "test_id": "B501",
+          "issue_severity": "HIGH",
+          "issue_confidence": "HIGH",
+          "line_number": 2,
+          "issue_text": "Call to httpx with verify=False disabling SSL certificate checks, security issue."
+        }
+      ]
+    },
+    {
+      "case": "httpx_constructor_true",
+      "source": "import httpx\nclient = httpx.Client(verify=True)\nclient.get('https://example.invalid/')\n",
+      "exit_code": 0,
+      "findings": []
+    }
+  ]
+}

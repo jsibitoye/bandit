@@ -1,0 +1,109 @@
+{
+  "python": "3.11.9",
+  "versions": {
+    "requests": "2.34.2",
+    "httpx": "0.29.0"
+  },
+  "cases": [
+    {
+      "client": "httpx.Client",
+      "method": "get",
+      "verify": false,
+      "error": "Client.get() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.Client",
+      "method": "get",
+      "verify": true,
+      "error": "Client.get() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.Client",
+      "method": "post",
+      "verify": false,
+      "error": "Client.post() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.Client",
+      "method": "post",
+      "verify": true,
+      "error": "Client.post() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.Client",
+      "constructor_verify": false,
+      "status": 200
+    },
+    {
+      "client": "httpx.Client",
+      "constructor_verify": true,
+      "status": 200
+    },
+    {
+      "client": "httpx.AsyncClient",
+      "method": "get",
+      "verify": false,
+      "error": "AsyncClient.get() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.AsyncClient",
+      "method": "get",
+      "verify": true,
+      "error": "AsyncClient.get() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.AsyncClient",
+      "method": "post",
+      "verify": false,
+      "error": "AsyncClient.post() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.AsyncClient",
+      "method": "post",
+      "verify": true,
+      "error": "AsyncClient.post() got an unexpected keyword argument 'verify'"
+    },
+    {
+      "client": "httpx.AsyncClient",
+      "constructor_verify": false,
+      "status": 200
+    },
+    {
+      "client": "httpx.AsyncClient",
+      "constructor_verify": true,
+      "status": 200
+    },
+    {
+      "client": "requests.Session",
+      "method": "get",
+      "verify": false,
+      "adapter_verify": false,
+      "status": 200
+    },
+    {
+      "client": "requests.Session",
+      "method": "get",
+      "verify": true,
+      "adapter_verify": true,
+      "status": 200
+    },
+    {
+      "client": "requests.Session",
+      "method": "post",
+      "verify": false,
+      "adapter_verify": false,
+      "status": 200
+    },
+    {
+      "client": "requests.Session",
+      "method": "post",
+      "verify": true,
+      "adapter_verify": true,
+      "status": 200
+    }
+  ],
+  "case_count": 16,
+  "httpx_transport_calls": 4,
+  "network": "No sockets or real requests: MockTransport and recording adapter only.",
+  "limitation": "Checks API argument handling, not a live TLS handshake."
+}
